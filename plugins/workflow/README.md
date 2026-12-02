@@ -106,7 +106,7 @@ plugins/workflow/
 - Python 3.8 이상 (표준 라이브러리만 쓴다)
 - git
 - `next-task` 와 이슈 연동: 로그인된 `gh` CLI
-- `work-start` 의 Jira 조회: Atlassian MCP 서버
+- `work-start` 의 Jira 조회: Atlassian MCP 서버 V2. V1(Atlassian Rovo)도 지원이 끝나는 2027-03-01 까지는 사용할 수 있다
 - `work-start` 의 Perforce 상태 조회: `p4` CLI
 - 훅: bash. Windows 에서는 Git Bash 가 필요하다
 

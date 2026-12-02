@@ -26,9 +26,12 @@ This is the entry point that reports the work in progress at the start of a sess
 ## Tracker tools
 
 - `github`: use the logged-in `gh` CLI.
-- `jira`: use the tools of the Atlassian MCP server. The prefix of the tool names (`mcp__<server name>__`) depends on the installation. Find the tools by the end of the name: `searchJiraIssuesUsingJql`, `getJiraIssue`, `getTransitionsForJiraIssue`, `transitionJiraIssue`, `getAccessibleAtlassianResources`.
+- `jira`: use the tools of the Atlassian MCP server. The prefix of the tool names (`mcp__<server name>__`) depends on the installation. Find the tools by the end of the name.
+  - Server V2 (Atlassian): `searchJiraIssuesUsingJql`, `getJiraIssue`, `listJiraIssueComments`, `transitionJiraIssue`, `getAccessibleAtlassianResources`, `executeRead`. V2 has no separate tool for the transitions of an issue. To list them, call `executeRead` with `name: "listJiraIssueTransitions"` and `inputs: {"issueIdOrKey": "<issue key>"}`.
+  - Server V1 (Atlassian Rovo, `/v1/mcp`, support ends on 2027-03-01): the same names, except that `getTransitionsForJiraIssue` lists the transitions. Use a V1 name only when the tool search cannot find the V2 name.
   - If a tool is not in the tool list, load it with the tool search (ToolSearch) by this name. Do not write the server name in this skill or in the profile.
-  - If a tool needs `cloudId`, get it with `getAccessibleAtlassianResources`. If there are several sites, choose the one whose address matches profile `tracker_site`. If the tool description says that it also accepts a site address, you can pass `tracker_site` directly.
+  - If a tool needs `cloudId`, get it with `getAccessibleAtlassianResources`. If there are several sites, choose the one whose address matches profile `tracker_site`. If the tool description says that it also accepts a site address, you can pass `tracker_site` directly. For `executeRead`, pass `cloudId` next to `name` and `inputs`.
+  - Comments: on V2, `getJiraIssue` gives only the number of comments, not their text. Read the comments with `listJiraIssueComments`. On V1, the comments are in the result of `getJiraIssue`.
   - If you cannot find the tools, skip the Jira query and write one line about it in the briefing.
 - If the value is `none` or empty, skip the issue query.
 
@@ -145,7 +148,8 @@ When the user chooses an issue or a handoff note, do these steps in order.
      ```bash
      gh issue edit <N> --repo <tracker_repo> --add-label "<label>"
      ```
-   - `jira`: from the result of `getTransitionsForJiraIssue`, choose the transition whose target status category (`statusCategory.key`) is `indeterminate`. If there are several, show the names and ask. If no transition matches, do not change the state, and say so.
+   - `jira`: list the transitions of the issue. On V2, call `executeRead` with `name: "listJiraIssueTransitions"` and `inputs: {"issueIdOrKey": "<issue key>"}`. On V1, call `getTransitionsForJiraIssue`. The result has the same format on both servers. Choose the transition whose target status category (`transitions[].to.statusCategory.key`) is `indeterminate`. If there are several, show the names and ask. If no transition matches, do not change the state, and say so.
+     After approval, call `transitionJiraIssue` with the `id` of the transition as `transitionId`. V2 also accepts `transitionName`. This is the name of the transition, which is often different from the name of the target status.
 3. Handoff note:
    - If the chosen issue has a note, continue in that note.
    - If there is no note, look for a note without an issue whose topic matches. Use the words of the note name, the body, and the previous conversation. If there is a candidate, ask whether to link the issue to that note or to make a new note. If you link it, fill in the `> Issue` line and ask whether to rename the note.
