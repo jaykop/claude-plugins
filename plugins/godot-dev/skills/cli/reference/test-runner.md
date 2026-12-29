@@ -13,6 +13,7 @@ Use this when you write or fix a project's test runner (usually `res://tests/run
 
 - Rule tests use fixed fixtures, not the live data files. Separate tests check invariants of the live data (every attack has a tell, every reference resolves). Tuning the data then never breaks a rule test. (BeforeTheBell)
 - Seeded randomness only (deterministic-sim pattern).
+- Do not judge a value after a fixed wait. On a busy PC, frames and audio arrive late, and the test fails at random. Wait until the state changes, with a long limit that fails the test. When time itself is under test (a fade, a timer), compare with the time that really passed (`Time.get_ticks_usec()`), not with the wait you asked for.
 - Input injection: `Input.parse_input_event` changes action state on the next frame, not the same frame. GUI focus and clicks work headless with `Viewport.push_input`; send press and release on different frames. (OnceUponATime)
 - Text fitting: `Font.get_string_size()` and `TextParagraph` give the same sizes headless and windowed. Measure with fonts bundled in the project, not system fonts, which differ per PC. (OnceUponATime)
 - Gamepad connection changes cannot be simulated for real. Drive that code through its signal and leave real unplugging to a human. (OnceUponATime)

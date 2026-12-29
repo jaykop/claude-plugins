@@ -37,6 +37,7 @@ For anything with progress that survives a restart. (BeforeTheBell, BootRoom, Ca
 - The file carries `version`. A migrator raises old files one step at a time (`_migrate_1_to_2`), with a unit test per step.
 - Fix the save folder with `application/config/use_custom_user_dir` and `custom_user_dir_name`. Otherwise `user://` follows the project name and moves when the title changes.
 - Validate on load and repair broken references to known-good values. Test the round trip and a forced quit.
+- A failed write reaches the player as a visible message. A failure signal that nothing listens to looks the same as a successful save. Test it with a save path in a folder that does not exist, and check the message, not the signal.
 
 ## editor-tools — tools inside the editor and the game
 
