@@ -1,7 +1,7 @@
 ---
 name: cli
-description: "Run and check a Godot 4 project from the command line as an agent on Windows: import assets and refresh the class cache, boot smoke, script error scan, the headless test runner contract, automated screenshots, export with custom templates, and pitfalls of Windows and the Claude desktop app (console versus GUI executable exit codes, AppData virtualization, BOM, timeouts, vsync-throttled windows). Reads the Godot executables, project root, and project commands from .claude/godot-dev/profile.md. Use it after you change .gd, .tscn, .tres, or data files, and whenever you need to run Godot. Not for: code rules (godot-dev:code), clicking through the editor UI, judging feel or fun (a human plays)."
-when_to_use: "When you need to run, test, capture, or export a Godot project, or after code or data changes in one. Examples: '테스트 돌려 줘', '스크립트 오류 확인해 줘', '스크린샷 찍어서 확인해 줘', '빌드 뽑아 줘', 'class_name이 안 보여', '내보내기 템플릿 설치', '/godot-dev:cli 점검'."
+description: "Run and check a Godot 4 project from the command line as an agent on Windows: import assets and refresh the class cache, boot smoke, script error scan, the headless test runner contract, automated screenshots, hitch measurement, export with custom templates, and pitfalls of Windows and the Claude desktop app (console versus GUI executable exit codes, AppData virtualization, BOM, timeouts, vsync-throttled windows). Reads the Godot executables, project root, and project commands from .claude/godot-dev/profile.md. Use it after you change .gd, .tscn, .tres, or data files, and whenever you need to run Godot. Not for: code rules (godot-dev:code), clicking through the editor UI, judging feel or fun (a human plays)."
+when_to_use: "When you need to run, test, capture, or export a Godot project, or after code or data changes in one. Examples: '테스트 돌려 줘', '스크립트 오류 확인해 줘', '스크린샷 찍어서 확인해 줘', '화면 열 때 멈추는 시간 재 줘', '빌드 뽑아 줘', 'class_name이 안 보여', '내보내기 템플릿 설치', '/godot-dev:cli 점검'."
 argument-hint: "[점검|테스트|촬영|내보내기] [args]"
 ---
 
@@ -52,6 +52,10 @@ Report the commands you ran and their results. Name the checks you did not run a
 
   Projects usually wrap this in a capture script (`-s res://tools/capture/<name>.gd -- --out=<folder>`) or a `--capture` dev argument (`godot-dev:code` patterns, dev-args).
 - Open and look at the images before you describe the result.
+
+## Hitches
+
+Judge a freeze by the longest frame on the first open of each screen and during playback, not by the average frame. Procedure: [reference/hitches.md](reference/hitches.md). Read it before you measure, or before you report that a change made something faster.
 
 ## Export
 

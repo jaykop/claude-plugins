@@ -17,12 +17,13 @@ Read this when you write any `.gd` file. Rule ids continue from SKILL.md.
 
 ## Classes and scripts (K)
 
-- **K-1** If the target script has `class_name`, use the class name. Do not add a `preload` alias for it. Use `preload` only for scripts without `class_name`, and `load(path)` only for paths decided at runtime. (Catena)
+- **K-1** If the target script has `class_name`, use the class name. Do not add a `preload` alias for it. Use `preload` only for scripts without `class_name`, and `load(path)` only for paths decided at runtime. A string path to a script that was moved fails only when its line runs, and a merge does not show it as a conflict. (Catena)
 - **K-2** After you add a `class_name`, refresh the class cache (`--headless --import`, see `godot-dev:cli`). Until then, `-s` scripts and other headless runs cannot see the name. (VNTool, BeforeTheBell, Jajang, OnceUponATime)
 - **K-3** `class_name` only on classes other files use. (BeforeTheBell)
 - **K-4** Typed data class shape: `_init` with a default for every argument, so an empty instance is valid. `to_dictionary` and `from_dictionary` only on classes that are saved or loaded. Named static constructors when kinds carry different fields (`RewardOffer.gold(...)`, `RewardOffer.equipment(...)`). A deep copy is `clone()`. Do not override `duplicate`, whose signature differs. (Catena)
 - **K-5** Never give an exported Resource field a `.new()` default (`@export var stats: Stats = Stats.new()`). Instances can end up sharing one object. Leave it empty and set it from a `.tres` or explicit assignment. The same applies to nested Resource fields. (Wraithbound)
 - **K-6** A Resource with five or more exported fields groups them with `@export_group`. (Wraithbound)
+- **K-7** Do not use `has_method()` or `call("name")` on a class of your own project. After a rename, `has_method("old_name")` returns false, the code skips the branch, and no error appears. Type the variable with the class and call the function directly. A missing static function is then a parse error, and a missing instance function stops with `Nonexistent function` when the line runs. To find the second kind before the run, set `debug/gdscript/warnings/unsafe_method_access` to Warn or Error. The default is Ignore, and Error stops every script that has an unsafe call. `has_method()` is right for an add-on that may not be installed and for unrelated classes that share a function.
 
 ## Names and order (N)
 

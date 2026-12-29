@@ -34,7 +34,7 @@
     {
       "name": "godot-dev",
       "source": "./plugins/godot-dev",
-      "description": "Godot 4 GDScript 게임 프로젝트의 코드·씬 규칙과 명령줄 점검 절차 — 데이터 모양, 책임 경계, 오류 정책, GDScript 함정, 씬 구조, 장르별 패턴 부록, 가져오기·부팅 점검·테스트·자동 촬영·내보내기와 Windows·데스크톱 앱 함정."
+      "description": "Godot 4 GDScript 게임 프로젝트의 코드·씬 규칙과 명령줄 점검 절차 — 데이터 모양, 책임 경계, 오류 정책, GDScript 함정, 화면 전환과 미리 읽기, 씬 구조, 장르별 패턴 부록, 가져오기·부팅 점검·테스트·자동 촬영·멈춤 측정·내보내기와 Windows·데스크톱 앱 함정."
     },
     {
       "name": "agent-playtest",
