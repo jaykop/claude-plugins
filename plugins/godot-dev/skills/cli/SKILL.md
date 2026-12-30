@@ -31,6 +31,8 @@ Run in this order and stop at the first failure. `<console>` is the console exec
 4. **Data validation.** The profile's `validate` command, if the project has one.
 5. **Screenshots.** Only when the change is visual. See below.
 
+After a merge or a rebase, run steps 1 to 3 even when git reports no conflict. When one branch renames or moves something and another branch still uses the old name, git reports nothing. The result is a parse error, or for a string path, an error when that line runs.
+
 Reading the output (OnceUponATime, Catena, Wraithbound):
 
 - Strip ANSI color codes. A run fails if any line matches `^\s*(SCRIPT ERROR|ERROR:)`, `Parse Error`, or `Unable to convert`, even when the exit code is 0. Known noise goes in an allowlist file with a reason per pattern.
