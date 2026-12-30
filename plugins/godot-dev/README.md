@@ -46,7 +46,7 @@ PC마다 다른 경로는 `profile.local.md` 에 두고 버전 관리에서 뺀�
 |---|---|
 | `skills/code/SKILL.md` | 데이터(D), 책임(R), 오류(E), 주석·파일(C) 규칙과 보고 전 체크리스트 |
 | `skills/code/reference/gdscript.md` | 타입, 컬렉션 함정, 클래스와 `class_name`, 이름과 멤버 순서, 노드·오토로드, process 함수 |
-| `skills/code/reference/scenes.md` | 씬 구조, 스타일, `anchors_preset`·`_ready` 순서·포커스 함정 |
+| `skills/code/reference/scenes.md` | 씬 구조, 스타일, `anchors_preset`·`_ready` 순서·포커스·꺼진 버튼의 단축키 함정 |
 | `skills/code/reference/runtime.md` | 화면 전환 중의 입력과 일시 정지(F), 화면과 리소스 미리 읽기(L) |
 | `skills/code/reference/patterns.md` | 선택 부록: data-driven, deterministic-sim, preview, save, editor-tools, dev-args |
 | `skills/cli/SKILL.md` | 실행 파일, 점검 순서, 출력 판정, 촬영, 내보내기 |

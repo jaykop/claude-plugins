@@ -22,3 +22,12 @@ Read this when you create or edit a `.tscn` file or a UI layout.
 - **S-8** A Container with `anchors_preset = 15` (full rect) gets `grow_horizontal = 2` and `grow_vertical = 2` from the editor. When its content is larger than the anchors, it grows both ways, its top moves above the anchor line, and the parent's clip cuts the top. Set `grow_horizontal = 1` and `grow_vertical = 1` unless you want centered growth, and say so when you do. (Catena)
 - **S-9** Children run `_ready` before their parent. A sub-scene's `_ready` must not depend on state the parent loads in its own `_ready` (for example the translation table). Raw keys such as `ui.result` on screen are the symptom. Fix it one of three ways: the parent sets the text after it loads, the state moves to an autoload, or the sub-scene evaluates lazily at first show. (Catena)
 - **S-10** For a UI that supports the keyboard or a gamepad: when the focused Control is hidden, freed, or removed from the tree, no Control has focus, and the arrow keys and gamepad navigation stop working. The mouse still works, so a mouse-only check misses it. Give the focus to another Control at that moment. After a drag and drop, do it at `NOTIFICATION_DRAG_END`, because the dragged item can disappear during the drag.
+- **S-11** A disabled `Button` still consumes its own `shortcut` (tested on Godot 4.8): `pressed` is not emitted, and the event does not reach `_unhandled_input` of the screen. A hidden button lets the event through. Code in the screen that waits for this event looks right and never runs. When the player must learn why the key does nothing, use `_shortcut_input` in the script of the button. It runs before the engine handles the shortcut:
+
+  ```gdscript
+  func _shortcut_input(event: InputEvent) -> void:
+  	if disabled and event.is_pressed() and not event.is_echo() and shortcut.matches_event(event):
+  		accept_event()
+  		_show_block_reason()
+  ```
+- **S-12** Play a sound that means success where the action succeeds, not on `pressed`. When the function behind the button refuses, the player hears the success sound although nothing happened. A button whose action cannot be refused can keep the sound on `pressed`.
