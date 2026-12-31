@@ -1,0 +1,11 @@
+{
+  "name": "game-sound",
+  "description": "게임 사운드 디자인 — 소리가 필요한 곳과 잘못 사용된 곳을 찾고, 화면 상황에서 브리프를 만들고, 녹음·합성·생성 중 프로젝트가 허용한 방법으로 후보를 만든다. 라이선스를 확인하고 수치로 검사한 후 사용자가 청취 페이지에서 고른 소리만 게임에 넣는다. 프로젝트 값은 각 프로젝트의 .claude/game-sound/profile.md 에서 읽는다.",
+  "author": {
+    "name": "jaykop"
+  },
+  "homepage": "https://github.com/jaykop/claude-plugins",
+  "repository": "https://github.com/jaykop/claude-plugins",
+  "license": "MIT",
+  "keywords": ["game-audio", "sound-design", "sfx", "foley", "game-development", "korean"]
+}
