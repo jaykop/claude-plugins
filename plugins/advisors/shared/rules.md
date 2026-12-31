@@ -51,12 +51,13 @@ The judgment criteria of each advisor are in the SKILL.md and reference files of
 
 ## 7. Permissions
 
-- The only files that advisors write are the files in the report folder (`report_dir`) and the profile.
+- The only files that advisors write are the files in the report folder (`report_dir`) and the profile. The art director advisor also writes mockups in the profile's `art.mockup_dir`.
 - Do not change code, design documents, data, settings, or assets. If something needs to be changed, get user approval and then pass it to the profile's `code_change_entry` (the skill that takes code changes). If the field is empty, proceed in a normal conversation after user approval.
 - Never run version control write commands (sync, submit, revert, edit, add, delete, commit, push, pull, checkout, and other commands that change the state of the workspace or the server), in any case.
 - Use only the version control read commands written in the profile's `vcs_read_commands`. This is the same for conversation runs and unattended runs. If the field is empty, do not use read commands either, and leave the base revision and the history as "not checked" (확인 못 함).
 - Do not build, cook, run the editor, or change engine settings. If one of these is needed, ask the user.
   - One exception: in a conversation run, the art director advisor can run the profile's `art.capture_command` to save still captures of the game's screens. The limits are in `skills/art/reference/capture.md`.
+- In a conversation run, the art director advisor can have mockup pictures drawn as the profile's `art.mockup_guide` says. A mockup is a proposal, not an asset. The limits are in `skills/art/reference/mockup.md`. Other advisors do not have pictures drawn.
 
 ## 8. Decision rights
 
@@ -76,7 +77,7 @@ The judgment criteria of each advisor are in the SKILL.md and reference files of
 If the `--unattended` argument is attached when the skill is called, treat it as an unattended run (`start.md` 0-A). Do not decide by the words of the request.
 
 - Do not ask questions. Use the profile values as they are, and write what cannot be decided in the report's "Not checked" section.
-- Do not measure, build, launch the game (also not for captures), change code, run version control write commands, or operate the editor. Use version control read commands only as written in `vcs_read_commands`, as in §7.
+- Do not measure, build, launch the game (also not for captures), have pictures drawn, change code, run version control write commands, or operate the editor. Use version control read commands only as written in `vcs_read_commands`, as in §7.
 - Only go as far as saving the report, the `_state` files, and the data files that scripts made (`data/` in §12). All of them are in `report_dir`. But only read the result feedback log (`_state/feedback.md`); do not write it (§13). If there is no profile, leave only "no profile" (프로필 없음) and stop.
 - A scheduled task cannot get approval for each write. If writes to `report_dir` are not allowed in the permission settings of the scheduled task, write the files that could not be written in the final response and end.
 
@@ -97,8 +98,9 @@ If the `--unattended` argument is attached when the skill is called, treat it as
 ```
 <report_dir>/
 ├─ design/<YYYY-MM-DD>-<모드>.md     modes: area (area diagnosis), review (single review), area-index (area diagnosis index)
-├─ art/<YYYY-MM-DD>-<모드>.md        modes: diagnosis (diagnosis), review (single review)
-│  └─ captures/<YYYY-MM-DD>/        screen captures and the list of commands that made them
+├─ art/<YYYY-MM-DD>-<모드>.md        modes: diagnosis (diagnosis), mockup (mockup proposal), review (single review)
+│  ├─ captures/<YYYY-MM-DD>/        screen captures and the list of commands that made them
+│  └─ mockups/<YYYY-MM-DD>/         mockups and their prompts, when profile `art.mockup_dir` is empty
 ├─ radar/<YYYY-MM-DD>-<모드>.md      modes: periodic (periodic check), single (single technology diagnosis)
 ├─ market/<YYYY-MM-DD>-<모드>.md     modes: full (full review), check (change check)
 │  └─ data/<YYYY-MM-DD>/            raw material that scripts received (review JSONL, classification CSV, summary)

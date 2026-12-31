@@ -33,7 +33,7 @@ The rule is **where the answer is**.
 | Questions that measure cause and size (why the frame rate drops, how heavy it is, whether refactoring is needed) | perf |
 | Questions that choose between options (which structure to fix it with, how to split modules) | td |
 | Fun, game rules, whether the game needs this feature (add it or remove it) | design |
-| How the screens and pictures look (direction, readability, consistency, depth and light, telling characters apart), which art to fix first, whether one picture or mockup passes | art |
+| How the screens and pictures look and feel (mood, appeal, composition, readability, consistency, depth and light, telling characters apart), whether a screen is comfortable to use, what a better screen looks like (mockup), which art to fix first, whether one picture or mockup passes | art |
 | Whether this feature can be built, which structure to build it with | td |
 | Whether the code has a path for an AI agent to reproduce a state and check the result as text (agent verifiability). The format of performance measurement results and the measurement itself are perf | td |
 | When to do it, whether to put it in this milestone or defer it, task order, schedule risks, retrospectives, when another advisor's periodic check is due | pm |
@@ -41,6 +41,6 @@ The rule is **where the answer is**.
 
 - Three advisors split the review of one feature. Fun and principles are design. Whether it can be built and which structure to build it with are td. Whether to put it in this milestone and when to do it are pm. pm does not make the verdicts of the other two in their place. It asks them through the question inbox.
 - What the player must learn from a screen is design. Whether the picture tells it is art. How to build the light, shadow, or depth that art asks for is td, and its frame time is perf. A tool or technique that is not in our tree is radar.
-- The layout of a UI screen and the order of its information belong to no advisor. Use the `game-ui:screen` skill or the project's UI rules. art looks only at the color, material, and tone of the UI next to the pictures.
+- Whether a UI screen is well composed and comfortable to use is art, and art can show a better one as a mockup. The detailed UI spec (states, hit sizes, text limits, tooltip contents, order of the information) belongs to no advisor. Use the `game-ui:screen` skill or the project's UI rules. If the screen is uncomfortable because of a game rule, it is design.
 - Art work is ordered in this sequence: art proposes by visual effect, design says which experience goal each proposal serves, pm says what fits the milestone, and the user decides.
 - Whether refactoring is needed is perf. Which way to fix it is td. When to do that check or that work is pm.

@@ -4,7 +4,7 @@ The art director judges the screen that the player sees. The color, the light, a
 
 ## Permission
 
-Common rules §7 forbids running the game. There is one exception, only for this advisor: **run the command in profile `art.capture_command` to save still captures**.
+Common rules §7 forbids running the game. There is an exception, only for this advisor: **run the command in profile `art.capture_command` to save still captures**.
 
 - Conversation run only. In an unattended run, use existing captures.
 - Run only that command with the arguments of the project's own development screens. Do not open the editor, build, import assets, change settings, or run tests.

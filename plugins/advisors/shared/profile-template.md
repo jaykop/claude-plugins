@@ -81,6 +81,8 @@ art:
   capture_command:            # Command that saves a still capture of one screen. The advisor can run it in a conversation run. Limits: skills/art/reference/capture.md
   capture_screens:            # Where the list of screens and their arguments is written
   capture_resolutions: []     # First one is the standard. Others only for screens whose composition changes. e.g. [1920x1080, 2560x1080]
+  mockup_guide:               # Instructions for having a picture drawn (a skill or a document). The advisor can have mockups drawn with it in a conversation run. Limits: skills/art/reference/mockup.md
+  mockup_dir:                 # Folder for mockups. Outside the folders that the game loads. If empty, <report_dir>/art/mockups/
   review_gate:                # Whether new art must pass a single review before it goes into the game. Write the exceptions and the start condition
   knowledge_dir:              # Folder of notes on art judgment criteria. Reading rules: shared/rules.md §13
 
