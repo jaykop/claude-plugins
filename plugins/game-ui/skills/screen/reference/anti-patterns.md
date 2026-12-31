@@ -29,6 +29,7 @@ Check a screen plan or mockup with these questions before you show it to the use
 18. Does the screen work with each target input device (touch, mouse, pad)? Is any information reachable only by mouse hover? (F; B p.110–111, p.140–141)
 19. Does any meaning depend on color alone? (B p.197–198)
 20. Does the mockup state its focus and its completion level (D, C, B, A)? (B p.200)
+21. Can the player press every button without its dedicated key? Does one key press run an action that is hard to undo? (G, [principle 22](../SKILL.md#input))
 
 ## Patterns
 

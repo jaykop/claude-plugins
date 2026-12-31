@@ -15,6 +15,7 @@ Rules carry a source mark so that a reader can check them.
 
 - `B p.N`: 오타가키 사야코, 『플레이어를 생각하는 게임 UI 디자인 노하우』(김모세 옮김, 한빛미디어), page N. The rules here are paraphrased. The book has the figures and the full examples.
 - `F`: feedback a user gave on two visual novel prototypes (a mystery VN and a raising sim, 2026-11). The same mistakes came back in both, so they became rules.
+- `G`: a public guideline or a released game, with a link in the rule (checked 2026-12-31). `G, judgment` marks a part that no guideline states.
 
 ## Paths and priority
 
@@ -66,6 +67,15 @@ Follow, in order: the user's current request, the project's instructions (CLAUDE
 19. Subtract. Use few colors, low saturation, strong contrast between text and background, and gradients only where you emphasize. (B p.134–135)
 20. A color has one role from the project rules (progress and active, important for irreversible actions, danger, positive, negative, rarity). The same information has the same color on every screen. Do not carry a meaning with color alone; add a shape, icon or text. (B p.34–35, p.142, p.197–198)
 21. What the player can operate looks operable: buttons have depth, a row that opens another screen has an arrow, an input field has a placeholder, a dropdown has a down arrow. (B p.136–137)
+
+### Input
+
+22. Moving the focus or the pointer to a button and pressing it is the base way to operate a screen. A dedicated key (one key that always presses one button, such as Space for End Turn) is a faster path on top of it. (G)
+    - Give a dedicated key to what the player repeats often: the one button that moves the screen forward (end turn, start round), or a screen that is opened all the time. Do not give one to rare actions. ([NN/g: accelerators are for frequent tasks](https://www.nngroup.com/articles/ui-accelerators/)). PC turn-based games commonly do this: Space ends the turn in [Into the Breach](https://www.ludo.guide/guide/into-the-breach/intro) and [Baldur's Gate 3](https://eip.gg/bg3/db/basic-controls/).
+    - To choose one of several things, use the focus and the pointer. Add number keys only when the things stay in fixed slots and the player picks from them all the time, such as a hand of cards. (G, judgment)
+    - A dedicated key is never the only way. The focus must reach the button too, so that the player can find it and read its tooltip. ([XAG 112](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112): the UI is fully navigable by keyboard and by controller digital input)
+    - An action that is hard to undo (delete, buy, overwrite) gets a confirm step or an undo. Do not use a button hold as the only confirmation. ([XAG 115](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/115))
+    - The player can remap a dedicated key or turn it off. ([WCAG 2.1.4](https://www.w3.org/WAI/WCAG21/Understanding/character-key-shortcuts.html))
 
 ## Procedure (`설계`)
 

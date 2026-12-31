@@ -33,7 +33,7 @@
 
 ## 핵심 원칙
 
-전체 21개는 [SKILL.md](skills/screen/SKILL.md#principles-always)에 있다. 자주 걸리는 것만 추린다.
+전체 22개는 [SKILL.md](skills/screen/SKILL.md#principles-always)에 있다. 자주 걸리는 것만 추린다.
 
 - 한 화면에는 초점 하나를 크게 둔다. 두 번째, 세 번째로 읽힐 것도 크기와 대비로 정한다.
 - 결정하는 화면과 읽는 화면을 나눈다. 결정 화면에는 그 결정에 영향을 주는 정보만 둔다.
@@ -41,6 +41,7 @@
 - 이유와 숫자는 상세 층(툴팁이나 하단 고정 도움말 영역)으로 보낸다. 호버, 포커스, 길게 누르기를 모두 지원하고, 패드·터치 중심 플랫폼에서는 하단 고정 영역을 우선한다.
 - 레퍼런스 게임은 메커니즘이 아니라 실제 화면 구조(한 번에 보이는 것, 넘기는 방법, 선택하는 방법)를 출처와 함께 확인한다.
 - 실제 문구를 최대 글자 수로, 가장 긴 언어 기준으로 넣고 배치한다.
+- 한 키가 늘 한 버튼을 누르는 전용 키는 자주 반복하는 일에만 두고, 포커스로도 그 버튼을 누를 수 있게 한다.
 - 100번째 사용을 기준으로 설계한다. 긴 연출에는 스킵을 두고, 오가는 요소는 가깝게 둔다.
 - 사용자가 요청하지 않은 화면이나 단계를 넣지 않는다. 넣고 싶으면 근거와 함께 제안한다.
 
@@ -61,10 +62,10 @@
 
 | 파일 | 내용 |
 |---|---|
-| [skills/screen/SKILL.md](skills/screen/SKILL.md) | 원칙 21개, 모드, 설계 절차, 리포트 형식 |
+| [skills/screen/SKILL.md](skills/screen/SKILL.md) | 원칙 22개, 모드, 설계 절차, 리포트 형식 |
 | [skills/disclosure/SKILL.md](skills/disclosure/SKILL.md) | 정보의 네 단계 분류, 덮는 화면의 조건, 위치의 근거, 분류 표 양식, 자주 하는 실수, 진단 순서 |
 | `skills/disclosure/scripts/dump_visible_text.gd` | Godot 화면을 띄워 처음에 보이는 글과 조작 대상의 수를 추출한다 |
-| [reference/anti-patterns.md](skills/screen/reference/anti-patterns.md) | 점검 질문 20개와 금지 패턴 표(왜 문제인지, 대신 무엇을) |
+| [reference/anti-patterns.md](skills/screen/reference/anti-patterns.md) | 점검 질문 21개와 금지 패턴 표(왜 문제인지, 대신 무엇을) |
 | [reference/visual-checklist.md](skills/screen/reference/visual-checklist.md) | 비주얼 점검 9개, 시선을 끄는 요인, 러프 디자인 점검, 색 작업 순서, 마감 규칙, 애니메이션 점검 |
 | [reference/spec-and-handoff.md](skills/screen/reference/spec-and-handoff.md) | 구현 명세 항목, 연출 목록, 이름 규칙, 드로잉 계층, 해상도·세이프 영역, 현지화, 플랫폼, 에셋, 구현 검수, 상태 관리와 리뷰 절차 |
 | [reference/project-rules.md](skills/screen/reference/project-rules.md) | UI 규칙 파일 작성 방법, 톤 앤 매너, 민감 표현 점검, 양식 |
