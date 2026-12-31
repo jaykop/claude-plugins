@@ -40,6 +40,7 @@ Depending on the Claude Code version, the values in the list above can appear as
 |---|---|
 | Adoption verdicts on new technology or external products that are not in our tree or are disabled, engine version upgrades, technology news, questions only about known bugs in engine features we use, community leads | radar — in the question inbox, write the public technology name and the ID of the decision record that waits for the answer (TD-D-xxx) |
 | Performance numbers, bottlenecks, effect size | perf — a measurement request in the question inbox (scenario ID) |
+| How the screen must look, whether a picture passes | art. td takes "what the screen must show" as the requirement |
 | Fun, game rules, game feel | design — one paragraph: input → rule → result |
 | When to do it, whether to put it in this milestone, work order | pm — a schedule judgment request in the question inbox. Write the size in countable units and leave the time as "unknown" (모름) |
 | Hardware distribution, player base | market |

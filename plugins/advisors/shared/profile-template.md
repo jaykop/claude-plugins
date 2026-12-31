@@ -37,6 +37,7 @@ vcs_read_commands: []         # Read commands the advisor can use. e.g. [git log
 
 decision_owners:              # Decision owner per area. If it is not the user, downgrade proposals to 'reference option' (참고 선택지)
   design:
+  art:                        # Art direction, approval of pictures and motions
   business:                   # Release timing, regions, price, business model
   tech:                       # Engine version upgrades, technology adoption (radar), code structure and design choices (td)
   schedule:                   # Milestone scope, task order, schedule (PM advisor)
@@ -67,6 +68,21 @@ design:
   existing_tools: []          # Design tools already in use. Item format "<role>: <tool name> — <output location>"
                               # The role is one of four: 문서 리뷰 / 관찰 포인트 게시 / 피드백 정리 / 수치 분석 (= document review / posting observation points / organizing feedback / numeric analysis)
   knowledge_dir:              # Folder of notes on design judgment criteria (review criteria the team set, lessons from past verdicts). Put principles (pillars) in principles. Reading rules: shared/rules.md §13
+
+# ── Art director advisor ─────────────────────────────
+art:
+  standards: []               # Art direction document and the size, color, and light standards. The first one wins when they differ
+  locked: []                  # Decisions that the advisor must not challenge. Everything else can get a proposal that changes a decision, with a capture as evidence
+  next_build:                 # What the next build must prove, who plays it, and the path they walk. The priority of every finding uses this
+  asset_roots: []             # Folders of the pictures that the game loads
+  source_roots: []            # Folders of the picture sources (.aseprite, .psd, and so on)
+  reference_images: []        # Approved pictures to compare with, or the document section that lists them
+  rejected:                   # Document section that lists the rejected directions
+  capture_command:            # Command that saves a still capture of one screen. The advisor can run it in a conversation run. Limits: skills/art/reference/capture.md
+  capture_screens:            # Where the list of screens and their arguments is written
+  capture_resolutions: []     # First one is the standard. Others only for screens whose composition changes. e.g. [1920x1080, 2560x1080]
+  review_gate:                # Whether new art must pass a single review before it goes into the game. Write the exceptions and the start condition
+  knowledge_dir:              # Folder of notes on art judgment criteria. Reading rules: shared/rules.md §13
 
 # ── Technology trend advisor ─────────────────────────
 radar:

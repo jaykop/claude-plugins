@@ -46,6 +46,7 @@ What it does:
 | Judging whether a feature is fun or fits the principles, interpreting playtest results | design (question inbox) |
 | The actual verdict on whether refactoring is needed, performance measurement | perf. The PM manages only when that check is due |
 | Feasibility, structure choice | td (question inbox). The PM looks only at when to do that work |
+| How the art looks, which picture passes, the visual priority of art work | art. The PM takes the priority and the size from `_state/art-proposals.md` and decides only what fits the milestone and the order |
 | The technical debt list and ranking, the recommendation for each debt | td's structure check of technical debt. The PM only reads `_state/td-debt.md` (`pm_calc.py debts`) and announces the debts whose decision point has come. If the check is old, or a debt is "not checked yet" (`점검 전` in a Korean file), or a debt has an empty decision point, the PM proposes to run the technical debt check row of the periodic check table. The PM does not ask through the question inbox (td handles question inbox questions as a design review (설계 검토)) |
 | Writing another advisor's report in its place | Call that advisor (after the user agrees) |
 | Running the playtest itself | People |

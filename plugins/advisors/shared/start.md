@@ -1,6 +1,6 @@
 # Common start and finish procedure for advisors
 
-Step 0 and Step Final of each advisor skill follow this file. This file also has the procedure for when the user says during the conversation that a report is wrong ("Receive result feedback"). Below, `<고문>` is one of the folder names under the plugin's `skills/` folder (design · radar · market · perf · pm · td). If a question looks like the work of another advisor, see `shared/routing.md`.
+Step 0 and Step Final of each advisor skill follow this file. This file also has the procedure for when the user says during the conversation that a report is wrong ("Receive result feedback"). Below, `<고문>` is one of the folder names under the plugin's `skills/` folder (design · art · radar · market · perf · pm · td). If a question looks like the work of another advisor, see `shared/routing.md`.
 
 This file is read with Read, so the path variables in it are not replaced. Replace `<플러그인 폴더>` (plugin folder) and `<프로젝트 루트>` (project root) with the actual paths written in the SKILL.md section "Paths and arguments".
 
@@ -68,7 +68,7 @@ Read the two kinds of material that fit the judgment criteria to this project. T
    - If you read 10 or more rows, propose a cleanup. In a conversation run, add "반영 전 표시가 N건 쌓였어요. 원인별로 고칠 곳을 정리해 드릴까요?" to the follow-up proposals in Step Final. If the user agrees, give groups by cause in the conversation (row IDs, and the candidates from the state-formats.md table "Where to fix by cause"), and do not change files. In an unattended run, write "N not applied yet — cleanup needed" (반영 전 N건 — 정리 필요) in the "Scope" row at the top of the report.
 
 ### 0-G. Engine kind
-The advisor documents are written for Unreal. If profile `engine.kind` is `godot`, read `<플러그인 폴더>/shared/engine-godot.md`, and read the advisor documents as changed by the sections of that file that the SKILL.md points to. design·market·pm have no steps tied to the engine, so they do not need to read it.
+The advisor documents are written for Unreal. If profile `engine.kind` is `godot`, read `<플러그인 폴더>/shared/engine-godot.md`, and read the advisor documents as changed by the sections of that file that the SKILL.md points to. design·market·pm have no steps tied to the engine, so they do not need to read it. art reads only the section "When you write the Godot run command".
 - If `engine.kind` is empty, treat the project as Godot when `project_file` is `project.godot`, or when, down to depth 3 under the project root, there is no `.uproject` and there is a `project.godot` (Glob). In a conversation run, write that value in the profile with the source `[파일]`.
 - In all other cases, treat it as Unreal (`unreal`).
 

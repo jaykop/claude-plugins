@@ -14,7 +14,7 @@ The advisors' SKILL.md and reference files are written for Unreal. If the profil
 
 ### When you write the Godot run command
 
-Advisors do not run Godot, builds, or the editor (rules.md §7). The rules below apply when you write a Godot command in a measurement plan, a test spec, `perf.test_command`, or the check conditions of a code change that you hand off.
+Advisors do not run Godot, builds, or the editor (rules.md §7). The only exception is a still capture by the art director advisor (`skills/art/reference/capture.md`), and it follows the rules below too. The rules below apply when you write a Godot command in a measurement plan, a test spec, `perf.test_command`, or the check conditions of a code change that you hand off.
 
 - **Run wrapper**: If the project has a wrapper that launches Godot (locking, capturing output, time limit) or a build script, the command must go through it. Put the profile `engine.run_wrapper` in front of the command. If the field is empty, look for it in the "Godot 실행 래퍼 후보" lines of the `profile_scan.py` output and in the run instructions of the project's canonical documents, and get it confirmed in an conversation run. In an unattended run, add "run wrapper check needed" (실행 래퍼 확인 필요) next to the command.
 - **Running at the same time**: If you launch two or more Godot instances in one project, the `.godot` import cache can get corrupted. Write Godot runs in sequence. Do not write them in parallel. In the measurement conditions table ("Measurement conditions" in the ledger), add a check item for whether another worktree or session uses the same folder. Do not write a step that kills processes by name, because that also kills processes of other sessions with the same name.

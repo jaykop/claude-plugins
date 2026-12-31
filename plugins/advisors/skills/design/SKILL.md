@@ -1,7 +1,7 @@
 ---
 name: design
 description: "Game design advisor. It uses the design principles that the project set as the standard: the top-level principle, the pillars (the core play experiences the game must keep), the pillar priority, and the prohibition principles. It diagnoses one design area (area diagnosis), or it reviews one item: whether to add one idea, or whether to keep, modify, defer, or remove one existing system (single review). It attaches an evidence grade to each fact confirmed in design documents, data, code, and playtest records, and it treats fun judgments as hypotheses until a playtest confirms them. Examples: '전투 기획 진단해 줘', '이 아이디어 넣을까?', '이 시스템 빼도 될까?'. Not for: requests to modify design documents, data, or code; checks of documents for undecided items or contradictions; research on new technology (radar); feasibility or code structure (td); marketability (market); frame time or memory (perf); judging control feel such as hand feel or hit impact."
-when_to_use: "When you check one design area or one system against the principles, when a new playtest record appears, when you review the design scope again before a milestone, or when you review a design candidate that another advisor (radar · market · perf · pm · td) passed through the question inbox. Examples: '미션 영역 시스템 점검', '게임 전체 기획 진단', '기획 고문 단건 심사'."
+when_to_use: "When you check one design area or one system against the principles, when a new playtest record appears, when you review the design scope again before a milestone, or when you review a design candidate that another advisor (art · radar · market · perf · pm · td) passed through the question inbox. Examples: '미션 영역 시스템 점검', '게임 전체 기획 진단', '기획 고문 단건 심사'."
 argument-hint: "[영역 진단|단건 심사] [target] [--unattended]"
 allowed-tools: Read, Glob, Grep, Bash(date *), Bash(python *profile_scan.py*), Bash(python3 *profile_scan.py*), Bash(python *area_inventory.py*), Bash(python3 *area_inventory.py*), Bash(python *choice_calc.py*), Bash(python3 *choice_calc.py*), Bash(git log *), Bash(git show *), Bash(git rev-parse *), Bash(p4 changes *), Bash(p4 describe *), Bash(p4 filelog *), Bash(p4 fstat *), Write(./.claude/advisors/**), Edit(./.claude/advisors/**)
 ---
@@ -43,6 +43,7 @@ Depending on the Claude Code version, the values in the list above can appear as
 | Final tuning values | Give only a starting value marked `[PLACEHOLDER]` (a mark that a person will set the value later) and the reason |
 | Judging hand feel, hit impact, or control feel | Check only whether the data contains the mechanisms that produce such feel (`reference/mechanics-catalog.md`, frameworks §10) |
 | Researching new technology or engine features and deciding whether to apply them | radar |
+| How a screen or a picture looks, which art to fix first, whether a picture passes | art |
 | Marketability, trends, competitor sales, player base | market |
 | Frame time, memory | perf. If you see a performance cost, request a measurement and only mark it |
 | Code structure, feasibility | td. If the implementation scope or structure decides the cost grade or the verdict, pass a question |
@@ -230,8 +231,9 @@ Put the "Area diagnosis body" of `${CLAUDE_SKILL_DIR}/reference/body-format.md` 
 1. The main conversation rewrites the target as one paragraph: 'input (what the player does) → rule (how the game processes it) → result (what the player gets)'. Remove the expressions of expectation from the conversation ('재밌을 것 같다', '꼭 넣고 싶다') and the sentences in the source that recommend it, and keep only factual sentences. After this, use only this paragraph as the input for verdicts.
 2. If the rule is not decided (for example, '보스전에 협동 요소'), ask once for the concrete content in a conversation run. The same applies when another advisor passed it on as "rule undecided" (규칙 미정). In an unattended run, end with "judgment withheld (rule undecided)" (판단 보류(규칙 미정)) and leave the question in the report.
 3. For a review of an existing system, first fix the locations of that system's design documents, data, and code.
-4. For a candidate that another advisor passed on, use the paragraph that was passed on, and keep the evidence that was passed on at its original grade.
-5. If the proposal record has the same idea as "rejected" (기각), quote the rejection reason and look for what changed since then. If nothing changed, do not review further and end briefly with `already rejected (<proposal ID>), nothing changed` (`이미 기각됨(<제안 ID>), 달라진 점 없음`).
+4. A question from art that lists `AP-` proposals is not a rule. Skip the paragraph of item 1, and answer for each ID as `shared/inbox-format.md` says, with the quoted principle and the counter-evidence. Write one report for the whole question.
+5. For a candidate that another advisor passed on, use the paragraph that was passed on, and keep the evidence that was passed on at its original grade.
+6. If the proposal record has the same idea as "rejected" (기각), quote the rejection reason and look for what changed since then. If nothing changed, do not review further and end briefly with `already rejected (<proposal ID>), nothing changed` (`이미 기각됨(<제안 ID>), 달라진 점 없음`).
 
 ### Step B2 — Collect related material
 

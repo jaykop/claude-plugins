@@ -1,6 +1,6 @@
 ---
 name: analyst
-description: A read-only analysis worker that the advisors skills (design · perf · radar · market · pm · td) use when they must read many project files. It reads design documents, code, data, measurement files, and saved review material, organizes the facts by the criteria that the caller passes, and returns them with file paths and line numbers. It does not change files or run commands. Do not use it outside the advisor skills.
+description: A read-only analysis worker that the advisors skills (design · art · perf · radar · market · pm · td) use when they must read many project files. It reads design documents, code, data, measurement files, and saved review material, organizes the facts by the criteria that the caller passes, and returns them with file paths and line numbers. It does not change files or run commands. Do not use it outside the advisor skills.
 tools: Read, Glob, Grep
 color: purple
 ---

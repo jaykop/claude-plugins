@@ -8,7 +8,7 @@ A personal Claude Code plugin marketplace. Documentation is in Korean.
 
 | 플러그인 | 설명 | 설명서 |
 |---|---|---|
-| `advisors` | 게임 프로젝트 고문 6종 — 기획, 기술 동향, 시장 동향, 최적화, PM, TD(테크니컬 디렉터) | [plugins/advisors/README.md](plugins/advisors/README.md) |
+| `advisors` | 게임 프로젝트 고문 7종 — 기획, 아트 디렉터, 기술 동향, 시장 동향, 최적화, PM, TD(테크니컬 디렉터) | [plugins/advisors/README.md](plugins/advisors/README.md) |
 | `workflow` | 이슈 기반 작업 흐름 — 작업 시작 브리핑, 다음 작업 고르기, 규모별 구현, 문서 반영, 커밋 전 문서 검토, 인계 메모 | [plugins/workflow/README.md](plugins/workflow/README.md) |
 | `ko-gamedev` | 게임 프로젝트 한국어 작성·교정 — 주석과 기술 문서는 업계 용어·문체로(style), 시놉시스·소개문 같은 이야기 문서는 한국어 책에서 잰 문장 규칙으로(prose). 용어집, 문체 지침, 검사 스크립트 | [plugins/ko-gamedev/README.md](plugins/ko-gamedev/README.md) |
 | `game-ui` | 게임 UI 화면 설계·리뷰 — 화면마다 결정 하나와 초점, 레퍼런스 화면 구조, 금지 패턴·비주얼 체크리스트, 정보를 언제·어디에 보일지 분류, 프로젝트 UI 규칙, 엔지니어용 구현 명세 | [plugins/game-ui/README.md](plugins/game-ui/README.md) |
