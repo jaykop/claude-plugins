@@ -9,6 +9,9 @@
 | 스킬 | 명령 | 하는 일 |
 |---|---|---|
 | screen | `/game-ui:screen` | 화면 설계, 시안, 리뷰, UI 규칙 파일, 구현 명세 |
+| disclosure | `/game-ui:disclosure` | 정보마다 언제 보일지(항상, 가리키면, 고르면, 다른 화면)와 어디에 둘지를 근거와 함께 정한다. 화면에 정보가 너무 많은지 진단한다 |
+
+`screen` 은 화면의 결정과 초점, 레퍼런스, 구현 명세까지 설계 전체를 다루고, `disclosure` 는 정보의 분류와 위치만 다룬다. 정보가 많은 화면은 `screen` 의 층 나누기 단계에서 `disclosure` 의 분류 표를 함께 만든다. 프로젝트의 지침과 UI 규칙 파일이 두 스킬보다 우선한다.
 
 명령 이름을 외우지 않아도 된다. "인벤토리 화면 설계해 줘", "이 HUD 리뷰해 줘", "UI 규칙 문서 만들어 줘", "UI 기획서 엔지니어용으로 써 줘" 같은 말로도 불린다. 화면이 필요한 메커니즘을 기획할 때도 스스로 불러 쓴다.
 
@@ -19,7 +22,7 @@
 /game-ui:screen 인계 결과 화면
 ```
 
-## 모드
+## `screen` 의 모드
 
 | 모드 | 하는 일 |
 |---|---|
@@ -59,6 +62,8 @@
 | 파일 | 내용 |
 |---|---|
 | [skills/screen/SKILL.md](skills/screen/SKILL.md) | 원칙 21개, 모드, 설계 절차, 리포트 형식 |
+| [skills/disclosure/SKILL.md](skills/disclosure/SKILL.md) | 정보의 네 단계 분류, 덮는 화면의 조건, 위치의 근거, 분류 표 양식, 자주 하는 실수, 진단 순서 |
+| `skills/disclosure/scripts/dump_visible_text.gd` | Godot 화면을 띄워 처음에 보이는 글과 조작 대상의 수를 추출한다 |
 | [reference/anti-patterns.md](skills/screen/reference/anti-patterns.md) | 점검 질문 20개와 금지 패턴 표(왜 문제인지, 대신 무엇을) |
 | [reference/visual-checklist.md](skills/screen/reference/visual-checklist.md) | 비주얼 점검 9개, 시선을 끄는 요인, 러프 디자인 점검, 색 작업 순서, 마감 규칙, 애니메이션 점검 |
 | [reference/spec-and-handoff.md](skills/screen/reference/spec-and-handoff.md) | 구현 명세 항목, 연출 목록, 이름 규칙, 드로잉 계층, 해상도·세이프 영역, 현지화, 플랫폼, 에셋, 구현 검수, 상태 관리와 리뷰 절차 |
@@ -67,7 +72,7 @@
 
 ## 출처
 
-규칙마다 출처 표시가 붙어 있다.
+`disclosure` 의 원칙은 게임 UI를 만들면서 사용자가 지적하고 정한 내용이다. `screen` 은 규칙마다 출처 표시가 붙어 있다.
 
 - `B p.N`: 오타가키 사야코, 『플레이어를 생각하는 게임 UI 디자인 노하우』(김모세 옮김, 한빛미디어)의 N쪽. 책의 내용은 요약하고 다시 쓴 것이다. 그림과 전체 예시는 책에 있다.
 - `F`: 비주얼 노벨 시제품 두 개(추리 VN, 육성 VN, 2026-11)에서 사용자가 지적한 내용. 같은 실수가 두 작품에서 되풀이되어 원칙이 되었다.
