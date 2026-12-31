@@ -24,7 +24,7 @@ Common rules §7 forbids running the game. There is an exception, only for this 
 - The state in which the player looks at the screen the longest (for a fight, the planning state), and one moment that the game wants to be strong (the hit, the boss entrance).
 - The same standard resolution for all screens. Take another resolution only when `art.capture_resolutions` lists it, and only for screens whose composition changes with the width.
 - Fixed seed, fixed language, tips off, so that two captures can be compared.
-- For motion, take several frames of one action. Frames show the pose and the arc. They do not show how it feels.
+- For motion, take one full cycle in every direction and state that the player sees, in the game and at the real speed, and lay out its frames ([motion.md](motion.md) §1). Frames show the pose, the faults, and the arc. They do not show how it feels.
 
 ## When a capture fails
 

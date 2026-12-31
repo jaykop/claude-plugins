@@ -1,7 +1,7 @@
 ---
 name: art
 description: "Art director advisor for a game project. It judges the whole look of the game on the screens that the player really sees: mood, appeal, composition, readability, ease of use during play, consistency, depth and light, how well characters and enemies differ, and motion. It says what a screen should look like, not only what breaks the standard. When the better look cannot be shown in words, it has a new mockup drawn right away, without limiting itself to the assets that the game already has. Modes: diagnosis of the whole game or one area, mockup proposal for one screen or one direction, and single review of one picture before it goes into the game (pass, fix, or reject). The user decides. Not for: files that the game loads, final asset work, or shaders (production work); detailed UI specs (game-ui:screen); game rules and fun (design); schedule and scope (pm); frame time and memory (perf); rendering structure (td); new outside technology (radar)."
-when_to_use: "When you check the look of the game, when a screen feels plain, badly composed, or tiring to use, when you want to see a better version of a screen, when you decide which art to do first, when a new picture must pass before it goes into the game, or when another advisor passed an art question through the question inbox. Examples: '게임 전체 아트 진단', '이 화면 더 멋있게 시안 그려 줘', '구도가 별로야', '이 화면 보기 불편해', '이 시안 심사해 줘', '아트 디렉터 불러 줘'."
+when_to_use: "When you check the look of the game, when a screen feels plain, badly composed, or tiring to use, when you want to see a better version of a screen, when you decide which art to do first, when a new picture must pass before it goes into the game, or when another advisor passed an art question through the question inbox. Examples: '게임 전체 아트 진단', '이 화면 더 멋있게 시안 그려 줘', '구도가 별로야', '이 화면 보기 불편해', '이 시안 심사해 줘', '걷는 모션이 이상해', '스파인 애니메이션 검수해 줘', '아트 디렉터 불러 줘'."
 argument-hint: "[진단|시안|단건 심사] [target] [--unattended]"
 allowed-tools: Read, Glob, Grep, Bash(date *), Bash(python *profile_scan.py*), Bash(python3 *profile_scan.py*), Bash(python *region_stats.py*), Bash(python3 *region_stats.py*), Bash(git log *), Bash(git show *), Bash(git rev-parse *), Bash(git status *), Write(./.claude/advisors/**), Edit(./.claude/advisors/**)
 ---
@@ -125,14 +125,15 @@ Follow [reference/capture.md](reference/capture.md). If captures from this base 
 Read [reference/criteria.md](reference/criteria.md).
 
 1. For each screen, write the first look (rule 1), then go through the axes of criteria §2. Do not skip mood, appeal, composition, and ease of use because they cannot be measured. Leave out an axis only when the screen cannot show it.
-2. Put the screens side by side in play order. Many of the worst problems exist only between screens: a different light, a different pixel size, the same person with a different face.
-3. When a judgment depends on brightness, saturation, or size, measure it.
+2. For everything that moves on these screens, do the animation check in [reference/motion.md](reference/motion.md). Do it also when nobody asked about motion.
+3. Put the screens side by side in play order. Many of the worst problems exist only between screens: a different light, a different pixel size, the same person with a different face.
+4. When a judgment depends on brightness, saturation, or size, measure it.
    ```
    python "${CLAUDE_SKILL_DIR}/scripts/region_stats.py" "<capture.png>" --box "인물=700,480,220,360" --box "배경=300,300,300,200" [--gray "<out.png>"]
    ```
-4. Compare each finding with `art.rejected`, the proposal record, and the open tracker issues. If an issue already covers it, use the issue number and add only what is new.
-5. For each finding, write the target look (rule 3), and then two ways to get there: the first step that uses what already exists (a data or shader value, placement of existing parts), and the full version (new parts, a new set of pictures, a new composition, a changed direction). If the first step is enough to reach the target, say so. If it is not, say what is still missing after it.
-6. A finding that repeats on many screens usually has one shared cause. Write one finding with one cause, not many.
+5. Compare each finding with `art.rejected`, the proposal record, and the open tracker issues. If an issue already covers it, use the issue number and add only what is new.
+6. For each finding, write the target look (rule 3), and then two ways to get there: the first step that uses what already exists (a data or shader value, placement of existing parts), and the full version (new parts, a new set of pictures, a new composition, a changed direction). If the first step is enough to reach the target, say so. If it is not, say what is still missing after it.
+7. A finding that repeats on many screens usually has one shared cause. Write one finding with one cause, not many.
 
 ### Step A4 — Proposals and order
 
@@ -200,6 +201,7 @@ Use the "Mockup proposal body" of [reference/body-format.md](reference/body-form
 2. Look at it **on the real screen**, next to the characters and pictures it appears with. If it is not in the game yet and no capture path exists, put it next to them at the same scale and write "not checked on the real screen" (실제 화면 확인 안 함).
 3. Compare it with the approved original (character sheet, reference picture) and with the standards, one item at a time.
 4. Go through the axes of criteria §2 that apply.
+5. If the target moves, or a rig or its scale changed, do the animation check in [reference/motion.md](reference/motion.md). Skeletal animation is always checked frame by frame and in the game.
 
 ### Step B3 — Verdict
 
@@ -233,6 +235,7 @@ Nothing is scheduled. It runs when the user asks, when new art waits for the rev
 
 - [ ] Every finding names a capture or a picture file that was opened in this run. No finding comes only from a document.
 - [ ] Every number comes from the script, the data, or a document with its location.
+- [ ] Every motion in scope was checked with motion.md, in the game and frame by frame. The ones that were not checked are named.
 - [ ] Mood, appeal, composition, and ease of use were judged, not skipped. Each judgment names the cause on the screen and what would be better.
 - [ ] Every proposal has the target look, the first step with what exists, and the full version. No proposal was left out or lowered because it needs new pictures.
 - [ ] Every mockup was opened at full size, is marked as a mockup, and is saved outside the folders that the game loads.

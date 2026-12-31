@@ -77,6 +77,7 @@ Judge A to C against the target look (SKILL.md rule 3), not only against the doc
 - Do ranks (normal, elite, boss) look different in outline and size, not only in color?
 
 ### I. Motion (움직임)
+- Everything that moves goes through [motion.md](motion.md): body proportion, limb length, direction, planted feet, joints, and the loop. Hard faults first, then quality.
 - From frames only: is there a clear pose before the hit, at the hit, and after it? Does the weight move? Do still screens have any life (wind, light, breath)?
 - The feel is the user's judgment. Write "user must watch" (사용자가 봐야 함).
 
